@@ -1,0 +1,54 @@
+.technology-group {
+  margin-top: 1.75rem;
+}
+
+.technology-group h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1.0625rem;
+  font-weight: 500;
+}
+
+.technologies {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.technologies li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem 0.5rem 0.75rem;
+  border: 1px solid rgb(91 58 140 / 20%);
+  border-radius: 8px;
+  background: white;
+  font-size: 0.875rem;
+}
+
+.technologies svg {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+@media (max-width: 800px) {
+  .technologies {
+    grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .technology-group {
+    animation: toolkit-in 0.25s ease-out;
+  }
+
+  @keyframes toolkit-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+}

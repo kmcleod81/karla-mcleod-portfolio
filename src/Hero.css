@@ -1,0 +1,205 @@
+/* Hero.js updates --scroll (pixels) and --progress (0 to 1). A bigger
+   multiplier makes a layer lag further behind the page, so it looks more
+   distant. */
+.hero {
+  --scroll: 0px;
+  --progress: 0;
+  --scene-height: clamp(24rem, 62vh, 40rem);
+  position: relative;
+  overflow: hidden;
+  min-height: 80vh;
+  background: linear-gradient(
+    var(--midnight-plum) 25%,
+    var(--violet) 65%,
+    var(--lavender)
+  );
+  color: var(--soft-white);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.hero-content {
+  position: relative;
+  /* The bottom padding keeps the text and buttons above the mountains. */
+  padding: clamp(2.5rem, 7vh, 6rem) 1.25rem calc(var(--scene-height) * 0.48);
+}
+
+.hero .label {
+  margin: 0 auto 1rem;
+  color: var(--lavender);
+  font-size: 0.875rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(2.25rem, 7vw, 4.5rem);
+  line-height: 1.1;
+}
+
+.hero p {
+  max-width: 40rem;
+  margin: 1rem auto 0;
+  font-size: 1.125rem;
+  color: var(--lilac);
+}
+
+.hero-scene {
+  --moon-size: clamp(4.5rem, 10vw, 8rem);
+  --moon-right: 13%;
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--scene-height);
+  pointer-events: none;
+}
+
+.hero-moon {
+  position: absolute;
+  right: var(--moon-right);
+  bottom: 60%;
+  width: var(--moon-size);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--lilac);
+  box-shadow: 0 0 5rem rgb(230 222 243 / 45%);
+  transform: translate3d(0, calc(var(--scroll) * 0.75), 0);
+}
+
+.hero-ridge {
+  position: absolute;
+  bottom: 22%;
+  left: 50%;
+  width: max(100% + 4px, 1000px);
+  height: 60%;
+  transform: translate3d(-50%, calc(var(--scroll) * var(--lag)), 0);
+}
+
+.hero-ridge-far {
+  --lag: 0.45;
+  fill: var(--iris);
+}
+
+.hero-ridge-middle {
+  --lag: 0.25;
+  fill: var(--violet);
+}
+
+.hero-ridge-near {
+  --lag: 0.1;
+  fill: var(--midnight-plum);
+}
+
+.hero-ridge-light {
+  fill: var(--lavender);
+  opacity: 0.3;
+}
+
+.hero-ridge-near .hero-ridge-light {
+  opacity: 0.12;
+}
+
+.hero-ridge-snow {
+  fill: var(--lilac);
+  opacity: 0.9;
+}
+
+.hero-swell {
+  position: absolute;
+  bottom: 0;
+  left: -320px;
+  width: max(200%, 2000px);
+  transform: translate3d(calc(var(--scroll) * var(--drift)), 0, 0);
+}
+
+.hero-swell path {
+  animation: hero-sway 7s ease-in-out infinite alternate;
+}
+
+.hero-swell-back {
+  --drift: 0.15;
+  height: 24%;
+  fill: var(--iris);
+}
+
+.hero-swell-middle {
+  --drift: -0.3;
+  height: 18%;
+  fill: var(--violet);
+}
+
+.hero-swell-middle path {
+  animation-duration: 5s;
+  animation-direction: alternate-reverse;
+}
+
+.hero-swell-front {
+  --drift: 0.4;
+  height: 12%;
+  fill: var(--midnight-plum);
+}
+
+/* Moonlight on the water, which fades as the moon sets. */
+.hero-moonlight {
+  position: absolute;
+  right: var(--moon-right);
+  bottom: 9%;
+  width: var(--moon-size);
+  height: 13%;
+  fill: none;
+  stroke: var(--lilac);
+  stroke-width: 3px;
+  stroke-linecap: round;
+  opacity: calc(0.75 - var(--progress) * 2);
+}
+
+.hero-moonlight path {
+  vector-effect: non-scaling-stroke;
+}
+
+@keyframes hero-sway {
+  from {
+    transform: translateX(-20px);
+  }
+  to {
+    transform: translateX(20px);
+  }
+}
+
+.hero-shoreline {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: max(200%, 2000px);
+  height: 3.5rem;
+  fill: var(--soft-white);
+  transform: translate3d(calc(var(--scroll) * -0.6), 0, 0);
+}
+
+@media (max-width: 480px) {
+  /* Keeps the moon clear of the buttons. */
+  .hero-scene {
+    --moon-right: 18%;
+  }
+
+  .hero-moon {
+    bottom: 32%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero {
+    --scroll: 0px !important;
+    --progress: 0 !important;
+  }
+
+  .hero-swell path {
+    animation: none !important;
+  }
+}

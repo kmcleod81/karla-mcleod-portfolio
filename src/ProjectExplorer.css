@@ -1,0 +1,80 @@
+.filter-count {
+  margin: 1rem 0;
+  font-size: 0.9375rem;
+}
+
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project {
+  overflow: hidden;
+  border: 1px solid var(--lilac);
+  border-radius: 8px;
+  background: white;
+}
+
+.project-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 8;
+  object-fit: cover;
+  background: linear-gradient(
+    160deg,
+    var(--midnight-plum),
+    var(--violet) 60%,
+    var(--lavender)
+  );
+}
+
+.project-body {
+  padding: 1.5rem;
+}
+
+.project h3 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.project p {
+  margin: 0.5rem 0 0;
+}
+
+.project .project-tags {
+  color: var(--violet);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+}
+
+.project-links {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 1.25rem;
+  color: var(--violet);
+  font-weight: 600;
+}
+
+.project-tags mark {
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  background: var(--lavender);
+  color: var(--midnight-plum);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project {
+    animation: project-in 0.25s ease-out;
+  }
+
+  @keyframes project-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+}
