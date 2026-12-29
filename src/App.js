@@ -50,14 +50,6 @@ const projects = [
     source: 'https://github.com/kmcleod81/online-offline-budget-tracker',
     demo: '',
   },
-  {
-    title: 'Developer Portfolio',
-    tags: ['JavaScript', 'React', 'Vercel'],
-    text: 'This site, with a mountain scene that moves as you scroll and projects you can filter by technology.',
-    image: '/projects/portfolio.jpg',
-    source: 'https://github.com/kmcleod81/karla-mcleod-portfolio',
-    demo: 'https://karla-mcleod-react-portfolio.vercel.app/',
-  },
 ];
 
 function App() {
