@@ -39,7 +39,7 @@ test('main button goes to the projects section', () => {
     'href',
     '#projects'
   );
-  expect(container.querySelectorAll('#projects .project')).toHaveLength(4);
+  expect(container.querySelectorAll('#projects .project')).toHaveLength(5);
 });
 
 test('GitHub button goes to the right profile', () => {
@@ -52,8 +52,8 @@ test('GitHub button goes to the right profile', () => {
 
 test('project cards only show links that exist', () => {
   render(<App />);
-  expect(screen.getAllByRole('link', { name: /^Source: / })).toHaveLength(4);
-  expect(screen.getAllByRole('link', { name: /^Live demo: / })).toHaveLength(1);
+  expect(screen.getAllByRole('link', { name: /^Source: / })).toHaveLength(5);
+  expect(screen.getAllByRole('link', { name: /^Live demo: / })).toHaveLength(2);
 });
 
 test('choosing a technology filters the project cards', () => {
@@ -69,7 +69,7 @@ test('choosing a technology filters the project cards', () => {
       ).getByRole('button', { name })
     );
 
-  expect(results()).toHaveLength(4);
+  expect(results()).toHaveLength(5);
 
   choose('MongoDB');
   expect(results()).toEqual(['Workout Tracker', 'Budget Tracker']);
@@ -82,11 +82,17 @@ test('choosing a technology filters the project cards', () => {
   );
 
   choose('React');
-  expect(results()).toEqual(['Kick-Tout']);
-  expect(screen.getByRole('status')).toHaveTextContent('1 project using React');
+  expect(results()).toEqual(['Kick-Tout', 'Developer Portfolio']);
+  expect(screen.getByRole('status')).toHaveTextContent('2 projects using React');
+
+  choose('Vercel');
+  expect(results()).toEqual(['Developer Portfolio']);
+  expect(screen.getByRole('status')).toHaveTextContent(
+    '1 project using Vercel'
+  );
 
   choose('All');
-  expect(results()).toHaveLength(4);
+  expect(results()).toHaveLength(5);
 });
 
 test('choosing an area shows its technologies', () => {
