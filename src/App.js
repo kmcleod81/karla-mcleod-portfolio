@@ -110,7 +110,8 @@ function App() {
             <p>
               I'm Karla McLeod, a web and mobile application developer with a
               background in enterprise development, e-commerce and award-winning
-              mobile applications.
+              mobile applications. I work across the stack with React, React
+              Native, Node.js and PHP.
             </p>
             <p>
               I enjoy turning complex problems into simple, intuitive digital
