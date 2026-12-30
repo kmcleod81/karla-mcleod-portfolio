@@ -27,12 +27,12 @@ const projects = [
     demo: 'https://kick-tout.vercel.app/feed',
   },
   {
-    title: 'Workout Tracker',
-    tags: ['JavaScript', 'Node.js', 'Express', 'MongoDB'],
-    text: 'A full-stack app for logging workouts, with details like distance, duration and weight for each exercise.',
-    image: '/projects/workout-tracker.jpg',
-    source: 'https://github.com/kmcleod81/Workout-Tracker',
-    demo: '',
+    title: 'Eat Da Burger!',
+    tags: ['JavaScript', 'Node.js', 'Express', 'MySQL'],
+    text: 'Name a burger, then devour it bite by bite. I first built it in 2020 with my own small ORM, then modernized and redesigned it in 2026.',
+    image: '/projects/eat-da-burger.jpg',
+    source: 'https://github.com/kmcleod81/burger',
+    demo: 'https://burger-mu-teal.vercel.app/',
   },
   {
     title: 'Weather Dashboard',
@@ -41,14 +41,6 @@ const projects = [
     image: '/projects/weather-dashboard.jpg',
     source: 'https://github.com/kmcleod81/weather-dashboard',
     demo: 'https://kmcleod81.github.io/weather-dashboard/',
-  },
-  {
-    title: 'Budget Tracker',
-    tags: ['JavaScript', 'Node.js', 'Express', 'MongoDB'],
-    text: 'Track deposits and expenses with or without a connection. Offline entries are added once you are back online.',
-    image: '/projects/budget-tracker.jpg',
-    source: 'https://github.com/kmcleod81/online-offline-budget-tracker',
-    demo: '',
   },
 ];
 
