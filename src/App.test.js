@@ -53,7 +53,7 @@ test('GitHub button goes to the right profile', () => {
 test('project cards only show links that exist', () => {
   render(<App />);
   expect(screen.getAllByRole('link', { name: /^Source: / })).toHaveLength(4);
-  expect(screen.getAllByRole('link', { name: /^Live demo: / })).toHaveLength(1);
+  expect(screen.getAllByRole('link', { name: /^Live demo: / })).toHaveLength(2);
 });
 
 test('choosing a technology filters the project cards', () => {

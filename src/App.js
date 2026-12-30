@@ -24,7 +24,7 @@ const projects = [
     text: 'A marketplace where shoe lovers can buy, sell and trade consignment shoes. Built with a team of five.',
     image: '/projects/kick-tout.jpg',
     source: 'https://github.com/kmcleod81/kick-tout',
-    demo: '',
+    demo: 'https://kick-tout.vercel.app/',
   },
   {
     title: 'Workout Tracker',
