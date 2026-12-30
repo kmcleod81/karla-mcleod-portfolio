@@ -39,7 +39,7 @@ test('main button goes to the projects section', () => {
     'href',
     '#projects'
   );
-  expect(container.querySelectorAll('#projects .project')).toHaveLength(3);
+  expect(container.querySelectorAll('#projects .project')).toHaveLength(4);
 });
 
 test('GitHub button goes to the right profile', () => {
@@ -52,8 +52,8 @@ test('GitHub button goes to the right profile', () => {
 
 test('project cards only show links that exist', () => {
   render(<App />);
-  expect(screen.getAllByRole('link', { name: /^Source: / })).toHaveLength(3);
-  expect(screen.getAllByRole('link', { name: /^Live demo: / })).toHaveLength(3);
+  expect(screen.getAllByRole('link', { name: /^Source: / })).toHaveLength(4);
+  expect(screen.getAllByRole('link', { name: /^Live demo: / })).toHaveLength(4);
 });
 
 test('choosing a technology filters the project cards', () => {
@@ -69,12 +69,12 @@ test('choosing a technology filters the project cards', () => {
       ).getByRole('button', { name })
     );
 
-  expect(results()).toHaveLength(3);
+  expect(results()).toHaveLength(4);
 
   choose('MySQL');
-  expect(results()).toEqual(['Kick-Tout', 'Eat Da Burger!']);
+  expect(results()).toEqual(['Kick-Tout', 'Eat Da Burger!', 'Digital Dude']);
   expect(screen.getByRole('status')).toHaveTextContent(
-    '2 projects using MySQL'
+    '3 projects using MySQL'
   );
   expect(screen.getByRole('button', { name: 'MySQL' })).toHaveAttribute(
     'aria-pressed',
@@ -86,7 +86,7 @@ test('choosing a technology filters the project cards', () => {
   expect(screen.getByRole('status')).toHaveTextContent('1 project using React');
 
   choose('All');
-  expect(results()).toHaveLength(3);
+  expect(results()).toHaveLength(4);
 });
 
 test('choosing an area shows its technologies', () => {

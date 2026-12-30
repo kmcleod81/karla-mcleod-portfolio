@@ -35,6 +35,21 @@ const projects = [
     demo: 'https://burger-mu-teal.vercel.app/',
   },
   {
+    title: 'Digital Dude',
+    tags: [
+      'JavaScript',
+      'jQuery',
+      'Node.js',
+      'Express',
+      'MySQL',
+      'Sequelize',
+    ],
+    text: "A retro remake of the original Tamagotchi: hatch a pet, then keep it fed, clean and happy. Built with a team of four. I've since updated and secured it on my own.",
+    image: '/projects/digital-dude.jpg',
+    source: 'https://github.com/kmcleod81/tamagotchi',
+    demo: 'https://tamagotchi-jade.vercel.app/',
+  },
+  {
     title: 'Weather Dashboard',
     tags: ['JavaScript', 'jQuery', 'Bootstrap', 'REST APIs'],
     text: 'Search any city, or use your location, for current conditions, a 24-hour temperature chart and a 5-day forecast.',

@@ -19,6 +19,7 @@ My portfolio as a web and mobile application developer: what I've built, the too
 |---|---|---|
 | **Kick-Tout** | A marketplace to buy, sell and trade shoes. Originally a team project, since redesigned and modernized on my own. | [Live](https://kick-tout.vercel.app/feed) · [Code](https://github.com/kmcleod81/kick-tout) |
 | **Eat Da Burger!** | Name a burger, then devour it bite by bite. | [Live](https://burger-mu-teal.vercel.app) · [Code](https://github.com/kmcleod81/burger) |
+| **Digital Dude** | A retro Tamagotchi remake. Originally a team project, since updated and secured on my own. | [Live](https://tamagotchi-jade.vercel.app) · [Code](https://github.com/kmcleod81/tamagotchi) |
 | **Weather Dashboard** | Current conditions, a 24-hour chart and a 5-day forecast for any city. | [Live](https://kmcleod81.github.io/weather-dashboard/) · [Code](https://github.com/kmcleod81/weather-dashboard) |
 
 ## Built with
