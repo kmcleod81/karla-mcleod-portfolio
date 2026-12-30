@@ -81,6 +81,9 @@ test('choosing a technology filters the project cards', () => {
     'true'
   );
 
+  choose('Handlebars');
+  expect(results()).toEqual(['Eat Da Burger!']);
+
   choose('React');
   expect(results()).toEqual(['Kick-Tout']);
   expect(screen.getByRole('status')).toHaveTextContent('1 project using React');

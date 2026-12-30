@@ -28,7 +28,7 @@ const projects = [
   },
   {
     title: 'Eat Da Burger!',
-    tags: ['JavaScript', 'Node.js', 'Express', 'MySQL'],
+    tags: ['JavaScript', 'Handlebars', 'Node.js', 'Express', 'MySQL'],
     text: 'Name a burger, then devour it bite by bite. I first built it in 2020 with my own small ORM, then modernized and redesigned it in 2026.',
     image: '/projects/eat-da-burger.jpg',
     source: 'https://github.com/kmcleod81/burger',

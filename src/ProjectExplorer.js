@@ -49,14 +49,16 @@ function ProjectCard({ title, tags, text, image, source, demo, selected }) {
   );
 }
 
-// The buttons come from the projects' tags, so a new project's
-// technologies appear here once they are also in technologies.js.
+// Every tag on a project gets a button. Tags that are in technologies.js
+// come first, in the same order as the toolkit.
 function ProjectExplorer({ projects }) {
   const [selected, setSelected] = useState(ALL);
 
-  const filters = toolkit.filter((name) =>
-    projects.some(({ tags }) => tags.includes(name))
-  );
+  const used = [...new Set(projects.flatMap(({ tags }) => tags))];
+  const filters = [
+    ...toolkit.filter((name) => used.includes(name)),
+    ...used.filter((name) => !toolkit.includes(name)),
+  ];
   const matches = projects.filter(
     ({ tags }) => selected === ALL || tags.includes(selected)
   );
