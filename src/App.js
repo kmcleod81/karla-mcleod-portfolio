@@ -21,7 +21,7 @@ const projects = [
       'MySQL',
       'Sequelize',
     ],
-    text: 'A marketplace where shoe lovers can buy, sell and trade consignment shoes. Built with a team of five.',
+    text: "A marketplace where shoe lovers can buy, sell and trade consignment shoes. Originally built with a team of five. I've since redesigned, secured and modernized it on my own.",
     image: '/projects/kick-tout.jpg',
     source: 'https://github.com/kmcleod81/kick-tout',
     demo: 'https://kick-tout.vercel.app/feed',
