@@ -11,6 +11,14 @@ const GITHUB_URL = 'https://github.com/kmcleod81';
 // Leave source or demo empty to hide that link.
 const projects = [
   {
+    title: 'Peakling',
+    tags: ['React Native', 'Expo', 'JavaScript'],
+    text: 'A virtual pet for your phone, playable in the browser too. Hatch a snow-capped creature, care for it in a world that follows the real time of day, and catch snowflakes together.',
+    image: '/projects/peakling.jpg',
+    source: 'https://github.com/kmcleod81/peakling',
+    demo: 'https://peakling.vercel.app/',
+  },
+  {
     title: 'Kick-Tout',
     tags: [
       'JavaScript',
